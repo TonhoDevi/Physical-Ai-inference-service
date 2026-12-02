@@ -1,0 +1,19 @@
+services:
+  model-service:
+    build:
+      context: ./model-service
+    environment:
+      MODEL_ARTIFACT_PATH: ${MODEL_ARTIFACT_PATH:-artifacts/model.pt}
+      MODEL_VERSION: ${MODEL_VERSION:-0.1.0}
+    ports:
+      - "${MODEL_SERVICE_PORT:-8000}:8000"
+
+  spring-client:
+    build:
+      context: ./spring-client
+    environment:
+      MODEL_SERVICE_URL: ${MODEL_SERVICE_URL:-http://model-service:8000}
+    ports:
+      - "${SPRING_CLIENT_PORT:-8080}:8080"
+    depends_on:
+      - model-service
